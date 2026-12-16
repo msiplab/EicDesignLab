@@ -14,7 +14,7 @@
 
 %% パラメータとコース
 p = lfParams();
-course = lfLoadCourse();   % ../images/course2025.png
+course = lfLoadCourse();   % ../images/course2026.png
 tEnd = 30;                 % シミュレーションの時間 s
 
 %% シミュレーション

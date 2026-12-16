@@ -14,10 +14,11 @@
   サービス  ~/set_running  std_srvs/SetBool                走行の開始（true）と停止（false）
 
   パラメータ
-        course_image          コース画像のファイル名
-        course_resolution_mm  コース画像の解像度 [mm/pixel]
+        course                コースの年度（'2026' または '2025'）．コース画像と初期位置を選ぶ
+        course_image          コース画像のファイル名（空なら course の画像）
+        course_resolution_mm  シミュレーションの解像度 [mm/pixel]
         rate_hz               シミュレーションの周期 [Hz]
-        initial_pose          初期位置と向き [x (m), y (m), θ (rad)]
+        initial_pose          初期位置と向き [x (m), y (m), θ (rad)]（空なら course のスタート位置）
         log_csv               true なら走行データを CSV ファイル（lf_sim_日時.csv）に保存
 
 「電子情報通信設計製図」新潟大学工学部工学科電子情報通信プログラム
@@ -31,8 +32,10 @@ from datetime import datetime
 
 import numpy as np
 import rclpy
+from rclpy.exceptions import ParameterUninitializedException
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 from ament_index_python.packages import get_package_share_directory
 from std_msgs.msg import Float32MultiArray, ColorRGBA
@@ -45,6 +48,13 @@ from tf2_ros import TransformBroadcaster
 from .model import LFCourse, LFPhysicalModel, PARAMS_L_C, TIRE_DIAMETER
 
 CMD_TIMEOUT_S = 0.5  # この時間モータ制御信号が来なければ停止
+
+# コースの年度ごとのコース画像（images フォルダ）と初期位置 [x (m), y (m), θ (rad)]
+COURSES = {
+    '2026': ('course2026.png', [0.19, 0.60, math.pi/2]),  # 左端の縦の直線の上，START に向かって上向き
+    '2025': ('course2025.png', [0.75, 0.81, 0.0]),        # 上辺の直線の上，右向き
+}
+DEFAULT_COURSE = '2026'
 
 
 def yaw_to_quaternion(yaw):
@@ -62,15 +72,23 @@ class LFBodyNode(Node):
 
         # パラメータ
         share = get_package_share_directory('lf_sim')
-        self.declare_parameter('course_image', os.path.join(share, 'images', 'course2025.png'))
+        self.declare_parameter('course', DEFAULT_COURSE)
+        self.declare_parameter('course_image', '')
         self.declare_parameter('course_resolution_mm', 2.5)
         self.declare_parameter('rate_hz', 20.0)
-        self.declare_parameter('initial_pose', [0.75, 0.81, 0.0])
+        self.declare_parameter('initial_pose', Parameter.Type.DOUBLE_ARRAY)
         self.declare_parameter('log_csv', False)
-        course_image = self.get_parameter('course_image').value
+        course = str(self.get_parameter('course').value)
+        if course not in COURSES:
+            raise ValueError('course は {} のいずれかです: {}'.format('，'.join(COURSES), course))
+        course_file, pose0 = COURSES[course]
+        course_image = self.get_parameter('course_image').value             or os.path.join(share, 'images', course_file)
         res_mm = self.get_parameter('course_resolution_mm').value
         self._rate_hz = self.get_parameter('rate_hz').value
-        x0, y0, th0 = self.get_parameter('initial_pose').value
+        try:
+            x0, y0, th0 = self.get_parameter('initial_pose').value
+        except ParameterUninitializedException:  # 指定がなければ course のスタート位置
+            x0, y0, th0 = pose0
 
         # コースと物理モデル
         self._course = LFCourse(course_image, res_mm=res_mm)

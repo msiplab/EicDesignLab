@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
-  ライントレースのコース
-  コース画像（2.5 mm/pixel，640 x 360 pixel 相当）を 1.6 m x 0.9 m の床に貼る．
+  ライントレースのコース（2026 年度）
+  コース画像（2.5 mm/pixel，960 x 480 pixel 相当）を 2.4 m x 1.2 m の床に貼る．
   座標は mbd_phs3 と同じ（x 軸が右，y 軸が上，原点はコースの左下）．
 -->
 <sdf version="1.9">
@@ -9,9 +9,9 @@
     <static>true</static>
     <link name="floor">
       <collision name="collision">
-        <pose>0.8 0.45 -0.005 0 0 0</pose>
+        <pose>1.2 0.6 -0.005 0 0 0</pose>
         <geometry>
-          <box><size>3.0 2.0 0.01</size></box>
+          <box><size>3.8 2.4 0.01</size></box>
         </geometry>
         <surface>
           <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
@@ -28,7 +28,7 @@
           <specular>0 0 0 1</specular>
           <pbr>
             <metal>
-              <albedo_map>model://lf_course/materials/textures/course2025.png</albedo_map>
+              <albedo_map>model://lf_course/materials/textures/course2026.png</albedo_map>
               <roughness>1.0</roughness>
               <metalness>0.0</metalness>
             </metal>
@@ -36,9 +36,9 @@
         </material>
       </visual>
       <visual name="surround">
-        <pose>0.8 0.45 -0.0005 0 0 0</pose>
+        <pose>1.2 0.6 -0.0005 0 0 0</pose>
         <geometry>
-          <box><size>3.0 2.0 0.001</size></box>
+          <box><size>3.8 2.4 0.001</size></box>
         </geometry>
         <material>
           <ambient>0.6 0.6 0.6 1</ambient>

@@ -3,6 +3,7 @@
 Gazebo 版ライントレーサシミュレータの起動
 
   $ ros2 launch lf_gazebo lf_gazebo.launch.py
+  $ ros2 launch lf_gazebo lf_gazebo.launch.py course:=2025     # 2025 年度のコースを使う（既定は 2026）
   $ ros2 launch lf_gazebo lf_gazebo.launch.py headless:=true   # Gazebo の画面を表示しない
   $ ros2 launch lf_gazebo lf_gazebo.launch.py controller:=false # 制御ノードを起動しない（MATLAB などの制御ノードを使う）
 
@@ -21,7 +22,11 @@ from launch_ros.actions import Node
 
 def _gazebo(context):
     share = get_package_share_directory('lf_gazebo')
-    world = os.path.join(share, 'worlds', 'lf_course.sdf')
+    course = LaunchConfiguration('course').perform(context)
+    worlds = {'2026': 'lf_course.sdf', '2025': 'lf_course2025.sdf'}
+    if course not in worlds:
+        raise ValueError('course は {} のいずれかです: {}'.format('，'.join(worlds), course))
+    world = os.path.join(share, 'worlds', worlds[course])
     headless = LaunchConfiguration('headless').perform(context).lower() in ('true', '1')
     gz_args = '-r -s --headless-rendering ' + world if headless else '-r ' + world
     return [IncludeLaunchDescription(
@@ -37,6 +42,8 @@ def generate_launch_description():
     sim_time = {'use_sim_time': True}
 
     return LaunchDescription([
+        DeclareLaunchArgument('course', default_value='2026',
+                              description='コースの年度（2026 または 2025）'),
         DeclareLaunchArgument('headless', default_value='false',
                               description='Gazebo の画面を表示しない'),
         DeclareLaunchArgument('controller', default_value='true',

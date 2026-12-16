@@ -16,8 +16,11 @@ setup(
         ('share/' + package_name + '/models/line_follower', glob('models/line_follower/*')),
         ('share/' + package_name + '/models/lf_course', glob('models/lf_course/model.*')),
         ('share/' + package_name + '/models/lf_course/meshes', glob('models/lf_course/meshes/*')),
+        ('share/' + package_name + '/models/lf_course2025', glob('models/lf_course2025/model.*')),
+        ('share/' + package_name + '/models/lf_course2025/meshes', glob('models/lf_course2025/meshes/*')),
         # コース画像はリポジトリの images フォルダから取り込む
-        ('share/' + package_name + '/models/lf_course/materials/textures', ['../../images/course2025.png']),
+        ('share/' + package_name + '/models/lf_course/materials/textures', ['../../images/course2026.png']),
+        ('share/' + package_name + '/models/lf_course2025/materials/textures', ['../../images/course2025.png']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

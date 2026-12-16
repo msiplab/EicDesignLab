@@ -13,7 +13,7 @@ setup(
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/' + package_name + '/rviz', glob('rviz/*.rviz')),
         # コース画像はリポジトリの images フォルダから取り込む
-        ('share/' + package_name + '/images', ['../../images/course2025.png']),
+        ('share/' + package_name + '/images', ['../../images/course2025.png', '../../images/course2026.png']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

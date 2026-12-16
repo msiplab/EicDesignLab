@@ -34,7 +34,7 @@ MATLAB R2026b で動作を確認しています（新潟大学の学生は大学
 | `lfParams.m` | 車体と物理モデルのパラメータ（`mbd_phs3` の `model.py` と同じ） |
 | `lfDynamics.m` | 物理モデルの状態方程式（動力学モデルと運動学モデル） |
 | `prs2mtrs.m` | 制御則（フォトリフレクタの値 → モータ制御信号） |
-| `lfLoadCourse.m` | コース画像の読み込み（`../images/course2025.png`） |
+| `lfLoadCourse.m` | コース画像の読み込み（既定は 2026 年度のコース `../images/course2026.png`） |
 | `lfPhotorefs.m` | フォトリフレクタの模擬 |
 | `LFRotaryEncoder.m` | ロータリーエンコーダの模擬（System object．Simulink でも使える） |
 | `lfSimulate.m` | 走行シミュレーション（MATLAB 版） |
@@ -59,6 +59,10 @@ MATLAB の「現在のフォルダー」を `mbd_phs5` にしてから実行し�
 ```
 >> cd ~/EicDesignLab/mbd_phs5     % Windows の場合は clone したフォルダ
 ```
+
+コースは 2026 年度のコース（`../images/course2026.png`，2.4 m × 1.2 m）です。
+2025 年度のコースで走らせるときは，`lfLoadCourse(fullfile('..', 'images', 'course2025.png'))` でコースを読み込み，
+`lfParams.m` の初期位置 `p.pose0` を 2025 年度の値（コメントにあります）に変えてください。
 
 ## 1. MATLAB でのシミュレーション
 

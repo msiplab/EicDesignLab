@@ -22,8 +22,10 @@ Windows 11 の WSL2 上の Ubuntu 24.04 と **ROS 2 Jazzy Jalisco** で動かす
 
 | ファイル | 内容 |
 |---|---|
-| `lf_gazebo/worlds/lf_course.sdf` | ワールド（コースの床と車体） |
-| `lf_gazebo/models/lf_course/` | コース（2025年度のコース画像を 1.6 m × 0.9 m の床に貼る） |
+| `lf_gazebo/worlds/lf_course.sdf` | ワールド（2026 年度のコースの床と車体） |
+| `lf_gazebo/worlds/lf_course2025.sdf` | ワールド（2025 年度のコースの床と車体） |
+| `lf_gazebo/models/lf_course/` | コース（2026 年度のコース画像を 2.4 m × 1.2 m の床に貼る） |
+| `lf_gazebo/models/lf_course2025/` | コース（2025 年度のコース画像を 1.6 m × 0.9 m の床に貼る） |
 | `lf_gazebo/models/line_follower/` | 車体（差動2輪，ボールキャスター，フォトリフレクタの代わりのカメラ） |
 | `lf_gazebo/lf_gazebo/sensing.py` | 画像からフォトリフレクタの値を求める計算，モータの換算（ROS に依存しない） |
 | `lf_gazebo/lf_gazebo/photoref_node.py` | フォトリフレクタノード `lf_photorefs` |
@@ -66,6 +68,7 @@ $ ros2 launch lf_gazebo lf_gazebo.launch.py
 
 Gazebo の画面にコースと車体が表示され，車体がラインに沿って走ります。
 画面を表示しない場合は `headless:=true` を付けます。
+`course:=2025` を付けると 2025 年度のコースで走ります（既定は 2026 年度のコース）。
 `controller:=false` を付けると制御ノード `lf_controller` を起動しないので，
 MATLAB の制御ノード（[`mbd_phs5`](../mbd_phs5/README.md) の `lf_ros2_controller.m`）などで走らせることができます。
 

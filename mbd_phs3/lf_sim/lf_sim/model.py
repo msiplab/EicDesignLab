@@ -73,14 +73,26 @@ PARAMS_IOTA_G = 0  # kg·m^2/s ギヤの粘性摩擦係数（ギヤ比 n>>1 よ�
 NUM_PHOTOREFS = 4
 
 
+# images フォルダのコース画像の解像度 [mm/pixel]
+# （course2025.png は 1280 x 720 pixel で 1.6 m x 0.9 m，course2026.png は 1920 x 960 pixel で 2.4 m x 1.2 m）
+COURSE_IMAGE_RES_MM = 1.25
+
+
 class LFCourse:
     """ コースデータ
 
         コース画像を白黒の配列として保持し，
         フォトリフレクタの応答（白で1，黒で0）を模擬する。
+
+        コース画像（解像度 image_res_mm）を解像度 res_mm に縮小して使う。
+        size_px を与えたときは，その大きさに縮小する。
     """
-    def __init__(self, filename, res_mm=2.5, size_px=(640, 360)):
-        image = Image.open(filename).convert('L').resize(size_px, Image.NEAREST)
+    def __init__(self, filename, res_mm=2.5, size_px=None, image_res_mm=COURSE_IMAGE_RES_MM):
+        image = Image.open(filename).convert('L')
+        if size_px is None:
+            size_px = (round(image.width*image_res_mm/res_mm),
+                       round(image.height*image_res_mm/res_mm))
+        image = image.resize(size_px, Image.NEAREST)
         self._white = np.asarray(image) > 0  # [行, 列]，0行目が画像の上端
         self._res = res_mm*1e-3  # m/pixel
         self._width_px, self._height_px = size_px

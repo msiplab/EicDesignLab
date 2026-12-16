@@ -83,7 +83,8 @@ Windows の場合は `py main_mils_line_follower.py` で実行します。
 - 物理モデルのパラメータ：`mils_line_follower_body.py` の `PARAMS_*`（摩擦係数，ギヤ比，モータ定数など）．
   ギヤ比 `PARAMS_N` はギヤボックスのタイプに合わせて変更します（ツインモータギヤボックスの A タイプは 58.2，C タイプは 203.7）
 - ロータリーエンコーダ：`mils_line_follower_enc.py` の `LFRotaryEncoder` の引数（スリット数，平滑化係数など）
-- コース：`main_mils_line_follower.py` の `COURSE_IMG`（`../images` の画像），`COURSE_RES`（解像度 mm/pixel）
+- コース：`main_mils_line_follower.py` の `COURSE_IMG`（`../images` の画像．既定は 2026 年度のコース `course2026.png`，2025 年度のコースは `course2025.png`），`COURSE_RES`（シミュレーションの解像度 mm/pixel）
+  `../images` のコース画像は 1.25 mm/pixel で作ってあり，解像度 `COURSE_RES` に縮小して表示します（2026 年度のコースは 2.4 m × 1.2 m，2025 年度は 1.6 m × 0.9 m）
 
 ## 参考
 

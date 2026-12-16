@@ -81,6 +81,9 @@ $ ros2 launch lf_sim lf_sim.launch.py
   $ ros2 service call /lf_body/set_running std_srvs/srv/SetBool "{data: false}"
   $ ros2 service call /lf_body/set_running std_srvs/srv/SetBool "{data: true}"
   ```
+- コースは 2026 年度のコース（`images/course2026.png`，2.4 m × 1.2 m）です。
+  `course:=2025` を付けると 2025 年度のコース（1.6 m × 0.9 m）で走ります。
+  車体は各コースのスタート位置（2026 年度は左端の縦の直線の上で，START に向かって上向き）に置かれます。
 - `controller:=false` を付けると，制御ノード `lf_controller` を起動しません。
   MATLAB の制御ノード（[`mbd_phs5`](../mbd_phs5/README.md) の `lf_ros2_controller.m`）など，別の制御ノードで走らせるときに使います。
 

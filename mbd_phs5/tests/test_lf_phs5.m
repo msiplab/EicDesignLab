@@ -29,7 +29,9 @@ end
 
 function testCourse(tc)
 c = tc.TestData.course;
-tc.verifySize(c.white, [360 640]);
+tc.verifySize(c.white, [480 960]);   % 2026 年度のコース（2.4 m x 1.2 m）
+c25 = lfLoadCourse(fullfile(fileparts(mfilename('fullpath')), '..', '..', 'images', 'course2025.png'));
+tc.verifySize(c25.white, [360 640]); % 2025 年度のコース（1.6 m x 0.9 m）
 tc.verifyEqual(c.res, 2.5e-3);
 end
 
@@ -37,8 +39,8 @@ function testPhotorefs(tc)
 % mbd_phs3（lf_sim/model.py）で求めた値と比べる
 p = tc.TestData.p;
 c = tc.TestData.course;
-poses = [0.75 0.81 0; 0.3 0.2 1.0; 1.2 0.5 -2.0; 0.1001 0.1234 0.3];
-expected = [1 1 1/3 1; 1 1 1 1; 1 1 0 1; 1 2/3 0 1];
+poses = [0.19 0.60 pi/2; 0.3 0.2 1.0; 1.2 0.5 -2.0; 0.1001 0.1234 0.3];
+expected = [1 1 1/3 1; 1 1 0 5/9; 1 8/9 1 1; 0 0 1 1];
 for k = 1:size(poses,1)
     prs = lfPhotorefs(poses(k,:).', c.white, c.res, p.mntPosPrf);
     tc.verifyEqual(prs.', expected(k,:), 'AbsTol', 1e-12);

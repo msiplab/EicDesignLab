@@ -4,9 +4,11 @@ function course = lfLoadCourse(filename, resMm, sizePx)
 %   course = lfLoadCourse(filename, resMm, sizePx)
 %
 %   入力
-%     filename : コース画像のファイル名（省略時は ../images/course2025.png）
-%     resMm    : 解像度 mm/pixel（省略時は 2.5）
-%     sizePx   : 画像の大きさ [幅 高さ] pixel（省略時は [640 360]）
+%     filename : コース画像のファイル名（省略時は ../images/course2026.png）
+%                2025 年度のコースは fullfile('..', 'images', 'course2025.png')
+%     resMm    : シミュレーションの解像度 mm/pixel（省略時は 2.5）
+%     sizePx   : 縮小後の大きさ [幅 高さ] pixel（省略時は，1.25 mm/pixel のコース画像を
+%                解像度 resMm に縮小した大きさ．course2026.png なら [960 480]）
 %   出力
 %     course.white : 白黒の配列（true が白）[行, 列]，1行目が画像の上端
 %     course.res   : 解像度 m/pixel
@@ -18,10 +20,11 @@ function course = lfLoadCourse(filename, resMm, sizePx)
 %
 %   All rights reserved 2026 (c) Shogo MURAMATSU
 arguments
-    filename {mustBeTextScalar} = fullfile(fileparts(mfilename('fullpath')), '..', 'images', 'course2025.png')
+    filename {mustBeTextScalar} = fullfile(fileparts(mfilename('fullpath')), '..', 'images', 'course2026.png')
     resMm (1,1) double {mustBePositive} = 2.5
-    sizePx (1,2) double {mustBeInteger, mustBePositive} = [640 360]
+    sizePx double {mustBeInteger, mustBePositive} = []
 end
+imgResMm = 1.25;   % images フォルダのコース画像の解像度 mm/pixel
 
 img = imread(filename);
 if size(img,3) == 4
@@ -37,6 +40,9 @@ end
 
 % 最近傍補間による縮小（Pillow の Image.NEAREST と同じ画素の選び方）
 [h0, w0] = size(gray);
+if isempty(sizePx)
+    sizePx = round([w0 h0]*imgResMm/resMm);
+end
 cols = min(floor(((0:sizePx(1)-1) + 0.5)*w0/sizePx(1)) + 1, w0);
 rows = min(floor(((0:sizePx(2)-1) + 0.5)*h0/sizePx(2)) + 1, h0);
 

@@ -60,7 +60,8 @@ Windows の場合は `py main_mils_line_follower.py` で実行します。
   （入力はフォトリフレクタの値 [0,1]×4（左から順，白で1，黒で0），出力はモータ制御信号 [-1,1]×2（左，右））
 - フォトリフレクタの配置：`mils_line_follower_body.py` の `LF_MOUNT_POS_PRF`
 - 車体の重さや大きさ，摩擦係数：`mils_line_follower_body.py` の `LF_WEIGHT`，`SHAFT_LENGTH`，`TIRE_DIAMETER`，`PARAMS_*`
-- コース：`main_mils_line_follower.py` の `COURSE_IMG`（`../images` の画像），`COURSE_RES`（解像度 mm/pixel）
+- コース：`main_mils_line_follower.py` の `COURSE_IMG`（`../images` の画像．既定は 2026 年度のコース `course2026.png`，2025 年度のコースは `course2025.png`），`COURSE_RES`（シミュレーションの解像度 mm/pixel）
+  `../images` のコース画像は 1.25 mm/pixel で作ってあり，解像度 `COURSE_RES` に縮小して表示します（2026 年度のコースは 2.4 m × 1.2 m，2025 年度は 1.6 m × 0.9 m）
 
 ## 参考
 

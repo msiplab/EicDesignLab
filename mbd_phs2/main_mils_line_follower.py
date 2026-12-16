@@ -7,8 +7,8 @@
 
 　コースの切り替えについては以下のプロパティを編集してください。
 
-    - COURSE_IMG # コース画像
-    - COURSE_RES # コース画像解像度 
+    - COURSE_IMG # コース画像（images フォルダの画像は 1.25 mm/pixel）
+    - COURSE_RES # シミュレーションの解像度（コース画像を縮小して表示）
 
 　走行中のデータ（モータ制御信号，ロータリーエンコーダで計測した車輪の回転数など）は，
   走行ごとに CSV ファイル（lf_sim_日時.csv）に保存されます。
@@ -54,8 +54,10 @@ import math
 # コースデータ画像（このファイルの場所を基準にした相対パス）
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images')
 #COURSE_IMG = os.path.join(IMAGES_DIR, 'lfcourse.png')
-COURSE_IMG = os.path.join(IMAGES_DIR, 'course2025.png')
-COURSE_RES = 2.5 # 解像度
+#COURSE_IMG = os.path.join(IMAGES_DIR, 'course2025.png') # 2025 年度のコース（1.6 m x 0.9 m）
+COURSE_IMG = os.path.join(IMAGES_DIR, 'course2026.png') # 2026 年度のコース（2.4 m x 1.2 m）
+COURSE_IMG_RES = 1.25 # コース画像の解像度 mm/pixel
+COURSE_RES = 2.5 # シミュレーションの解像度 mm/pixel
 
 # 走行データのログ保存
 LOGGING = True
@@ -79,7 +81,7 @@ def main():
     pygame.init()
 
     # コースデータの読み込み
-    course = LFCourse(COURSE_IMG,res=COURSE_RES)
+    course = LFCourse(COURSE_IMG,res=COURSE_RES,imgres=COURSE_IMG_RES)
 
     # 車体のインスタンス生成
     lf = LFPhysicalModel(course)
@@ -95,16 +97,21 @@ class LFCourse:
     
         ライントレース用のコースデータを保持する。
 
-        res [mm/pixel]
+        res [mm/pixel]     シミュレーションの解像度
+        imgres [mm/pixel]  コース画像の解像度
+
+        コース画像を解像度 res に縮小して保持する
+        （1.25 mm/pixel の 1280 x 720 pixel の画像なら 640 x 360 pixel）。
 
     """
-    def __init__(self,filename,res=1.25):
+    def __init__(self,filename,res=2.5,imgres=1.25):
         self._filename = filename
-        self._width  = 640
-        self._height = 360
         self._res = res
         image = pygame.image.load(self._filename)
-        self._image = pygame.transform.scale(image,(640,360))
+        width, height = image.get_size()
+        self._width  = round(width*imgres/res)
+        self._height = round(height*imgres/res)
+        self._image = pygame.transform.scale(image,(self._width,self._height))
 
     @property
     def width(self):

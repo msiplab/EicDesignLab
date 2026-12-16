@@ -55,9 +55,9 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
       Name: Current View
-      Scale: 600
-      X: 0.8
-      Y: 0.45
+      Scale: 400
+      X: 1.2
+      Y: 0.6
       Angle: 0
     Saved: ~
 Window Geometry:
