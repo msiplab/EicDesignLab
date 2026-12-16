@@ -12,12 +12,13 @@
 端末で以下のコマンドを実行してください（Raspberry Pi OS や Ubuntu の場合）。ZIP ファイルをダウンロードして展開し，ホームディレクトリの `~/EicDesignLab` に置きます。
 
     $ cd ~
-    $ curl -L -o EicDesignLab.zip https://github.com/msiplab/EicDesignLab/archive/refs/heads/master.zip
+    $ curl -fL -o EicDesignLab.zip https://github.com/msiplab/EicDesignLab/archive/refs/heads/master.zip
     $ unzip EicDesignLab.zip
     $ mv EicDesignLab-master EicDesignLab
     $ rm EicDesignLab.zip
 
 `unzip` がない場合は `sudo apt-get install unzip` で導入してください。
+ダウンロードに失敗する（curl がエラーになる，`unzip` が "End-of-central-directory signature not found" と表示する）ときは，ネットワークの接続と日時（`date`）を確認してからやり直してください（Raspberry Pi は時計を持たないので，起動直後は日時が古く HTTPS の検証に失敗することがあります）。
 ブラウザで [ZIP ファイル](https://github.com/msiplab/EicDesignLab/archive/refs/heads/master.zip)をダウンロードして展開しても同じです（展開したフォルダ `EicDesignLab-master` を `EicDesignLab` に名前を変えて使います）。
 
 git に慣れている場合は，`git clone` でも取得できます。
@@ -34,7 +35,7 @@ ZIP でダウンロードした場合は，もう一度ダウンロードして�
 
     $ cd ~
     $ mv EicDesignLab EicDesignLab_old
-    $ curl -L -o EicDesignLab.zip https://github.com/msiplab/EicDesignLab/archive/refs/heads/master.zip
+    $ curl -fL -o EicDesignLab.zip https://github.com/msiplab/EicDesignLab/archive/refs/heads/master.zip
     $ unzip EicDesignLab.zip && mv EicDesignLab-master EicDesignLab && rm EicDesignLab.zip
 
 `git clone` で取得した場合は，以下のコマンドで更新できます。
