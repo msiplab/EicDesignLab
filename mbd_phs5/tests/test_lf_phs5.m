@@ -29,9 +29,9 @@ end
 
 function testCourse(tc)
 c = tc.TestData.course;
-tc.verifySize(c.white, [480 960]);   % 2026 年度のコース（2.4 m x 1.2 m）
+tc.verifySize(c.brightness, [480 960]);   % 2026 年度のコース（2.4 m x 1.2 m）
 c25 = lfLoadCourse(fullfile(fileparts(mfilename('fullpath')), '..', '..', 'images', 'course2025.png'));
-tc.verifySize(c25.white, [360 640]); % 2025 年度のコース（1.6 m x 0.9 m）
+tc.verifySize(c25.brightness, [360 640]); % 2025 年度のコース（1.6 m x 0.9 m）
 tc.verifyEqual(c.res, 2.5e-3);
 end
 
@@ -40,13 +40,14 @@ function testPhotorefs(tc)
 p = tc.TestData.p;
 c = tc.TestData.course;
 poses = [0.19 0.60 pi/2; 0.3 0.2 1.0; 1.2 0.5 -2.0; 0.1001 0.1234 0.3];
-expected = [1 1 1/3 1; 1 1 0 5/9; 1 8/9 1 1; 0 0 1 1];
+% 3x3 画素の明るさ（輝度/255）の平均．ライン際の中間の輝度も値に反映される
+expected = [1 1 1/3 1; 1 1 0 1105/2295; 1 1983/2295 1 1; 0 0 1 1];
 for k = 1:size(poses,1)
-    prs = lfPhotorefs(poses(k,:).', c.white, c.res, p.mntPosPrf);
+    prs = lfPhotorefs(poses(k,:).', c.brightness, c.res, p.mntPosPrf);
     tc.verifyEqual(prs.', expected(k,:), 'AbsTol', 1e-12);
 end
 % コースの外は 0.5
-tc.verifyEqual(lfPhotorefs([-1; -1; 0], c.white, c.res, p.mntPosPrf), 0.5*ones(4,1));
+tc.verifyEqual(lfPhotorefs([-1; -1; 0], c.brightness, c.res, p.mntPosPrf), 0.5*ones(4,1));
 end
 
 function testDynamicsSteadyState(tc)

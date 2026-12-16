@@ -13,10 +13,10 @@ arguments
     course (1,1) struct
     ax = gca
 end
-[h, w] = size(course.white);
+[h, w] = size(course.brightness);
 res = course.res;
 % 画素の中心の座標（lfPhotorefs.m と同じ対応．1行目が画像の上端なので，y は上から下へ減る）
-image(ax, [0 (w-1)*res], [h*res res], repmat(uint8(course.white)*255, 1, 1, 3));
+image(ax, [0 (w-1)*res], [h*res res], repmat(uint8(255*course.brightness), 1, 1, 3));
 set(ax, 'YDir', 'normal');
 axis(ax, 'equal');
 axis(ax, [0 w*res 0 h*res]);

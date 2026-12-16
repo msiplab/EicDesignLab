@@ -8,7 +8,7 @@
         /wheel_rpm       std_msgs/Float32MultiArray        ロータリーエンコーダで計測した左右の車輪の回転数 [rpm]
         /wheel_rpm_true  std_msgs/Float32MultiArray        物理モデルから求めた左右の車輪の回転数（真値） [rpm]
         /odom            nav_msgs/Odometry                 車体の位置・姿勢と速度
-        /map             nav_msgs/OccupancyGrid            コース（ラインを占有セルとして表示）
+        /map             nav_msgs/OccupancyGrid            コース（明るさを占有率 0〜100 で表す．グレーも濃淡で表示）
         /lf_markers      visualization_msgs/MarkerArray    車体の表示用マーカー
         TF  map → base_link
   サービス  ~/set_running  std_srvs/SetBool                走行の開始（true）と停止（false）
@@ -220,7 +220,7 @@ class LFBodyNode(Node):
         return markers
 
     def _publish_map(self):
-        white = self._course.white[::-1, :]  # OccupancyGrid は下の行から並べる
+        brightness = self._course.brightness[::-1, :]  # OccupancyGrid は下の行から並べる
         grid = OccupancyGrid()
         grid.header.stamp = self.get_clock().now().to_msg()
         grid.header.frame_id = 'map'
@@ -228,7 +228,8 @@ class LFBodyNode(Node):
         grid.info.width = self._course.width_px
         grid.info.height = self._course.height_px
         grid.info.origin.orientation.w = 1.0
-        grid.data = np.where(white, 0, 100).astype(np.int8).flatten().tolist()
+        # 占有率 0（白）〜100（黒）で明るさを表す（RViz2 ではグレーも濃淡で表示される）
+        grid.data = np.round(100*(1 - brightness)).astype(np.int8).flatten().tolist()
         self._pub_map.publish(grid)
 
     # ------------------------------------------------------------------

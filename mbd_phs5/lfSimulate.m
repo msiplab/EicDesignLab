@@ -40,7 +40,7 @@ rpm = [0 0];
 rpmTrue = [0 0];
 for k = 0:numSteps
     t = k*Ts;
-    prs = lfPhotorefs(s(3:5), course.white, course.res, p.mntPosPrf);
+    prs = lfPhotorefs(s(3:5), course.brightness, course.res, p.mntPosPrf);
     data(k+1,:) = [t, mtrs.', rpm, rpmTrue, s(1), s(2), s(3:5).', prs.'];
     if k == numSteps
         break

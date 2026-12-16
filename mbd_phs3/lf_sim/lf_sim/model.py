@@ -81,7 +81,7 @@ COURSE_IMAGE_RES_MM = 1.25
 class LFCourse:
     """ コースデータ
 
-        コース画像を白黒の配列として保持し，
+        コース画像を明るさの配列（白で1，黒で0，グレーはその間の値）として保持し，
         フォトリフレクタの応答（白で1，黒で0）を模擬する。
 
         コース画像（解像度 image_res_mm）を解像度 res_mm に縮小して使う。
@@ -93,7 +93,7 @@ class LFCourse:
             size_px = (round(image.width*image_res_mm/res_mm),
                        round(image.height*image_res_mm/res_mm))
         image = image.resize(size_px, Image.NEAREST)
-        self._white = np.asarray(image) > 0  # [行, 列]，0行目が画像の上端
+        self._brightness = np.asarray(image)/255.0  # [行, 列]，0行目が画像の上端
         self._res = res_mm*1e-3  # m/pixel
         self._width_px, self._height_px = size_px
 
@@ -111,9 +111,14 @@ class LFCourse:
         return self._height_px
 
     @property
+    def brightness(self):
+        """ 明るさの配列（白で1，黒で0） [行, 列]，0行目が画像の上端 """
+        return self._brightness
+
+    @property
     def white(self):
-        """ 白黒の配列（True が白） [行, 列]，0行目が画像の上端 """
-        return self._white
+        """ 白黒の配列（明るさが 0.5 以上なら True） [行, 列]，0行目が画像の上端 """
+        return self._brightness >= 0.5
 
     def to_pixel(self, x, y):
         """ コース座標 (x, y) [m] → 画像の (列, 行) """
@@ -122,10 +127,10 @@ class LFCourse:
         return col, row
 
     def measure(self, x, y):
-        """ 位置 (x, y) [m] 周辺 3x3 画素の白の割合（コース外は 0.5） """
+        """ 位置 (x, y) [m] 周辺 3x3 画素の明るさの平均（コース外は 0.5） """
         col, row = self.to_pixel(x, y)
         if 1 <= row < self._height_px-1 and 1 <= col < self._width_px-1:
-            return float(self._white[row-1:row+2, col-1:col+2].mean())
+            return float(self._brightness[row-1:row+2, col-1:col+2].sum()/9)
         return 0.5
 
 

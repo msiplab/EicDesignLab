@@ -42,6 +42,16 @@ def test_photoref_values_black_line_in_center():
     assert photoref_values(gray2, px)[1] == 0.0
 
 
+def test_photoref_values_gray():
+    """ グレーは中間の値，白の輝度 white_level で 1（それ以上も 1），黒で 0 """
+    px = sensor_pixels(W, H)
+    assert photoref_values(np.full((H, W), 116.5), px, 233.0, 0.0, 1.0) == [0.5]*4
+    for v in photoref_values(np.full((H, W), 233.0*0.5**(1/2.2)), px, 233.0, 0.0, 2.2):
+        assert math.isclose(v, 0.5)
+    assert photoref_values(np.full((H, W), 250.0), px, 233.0, 0.0) == [1.0]*4
+    assert photoref_values(np.zeros((H, W)), px, 233.0, 0.0) == [0.0]*4
+
+
 def test_motors_to_twist():
     v, w = motors_to_twist(1.0, 1.0, 60.0, 0.029, 0.10)
     assert math.isclose(v, 2*math.pi*0.029) and w == 0.0

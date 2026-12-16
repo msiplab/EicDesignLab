@@ -48,12 +48,12 @@ class LFPhotoReflector:
         y_px = int(self._pos_px[1]+0.5)     
         if 1 < y_px and y_px < self._course.height-1 and \
             1 < x_px and x_px < self._course.width-1:
-            pxarray = pygame.PixelArray(self._course.image) 
-            # 3x3 領域の平均を出力
+            brightness = self._course.brightness # 明るさ（白で1，黒で0）
+            # 3x3 領域の明るさの平均を出力
             acc = 0.0
             for row in range(-1,2):
                 for col in range(-1,2):
-                    acc = acc + float(pxarray[x_px+col][y_px+row] > 0)
+                    acc = acc + float(brightness[x_px+col][y_px+row])
             if LFPhotoReflector.ACTIVE_WHITE:
                 value = acc/9.0 # 平均値
             else:

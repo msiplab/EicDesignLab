@@ -82,7 +82,7 @@ add_block('simulink/Discrete/Zero-Order Hold', [bdy '/ZOH1'], 'Position', [440 5
 addMatlabFunction([bdy '/Photorefs'], [520 40 640 100], ...
     { 'function prs = fcn(pose, course, p)'
       '% フォトリフレクタの模擬（lfPhotorefs.m）'
-      'prs = lfPhotorefs(pose, course.white, course.res, p.mntPosPrf);' });
+      'prs = lfPhotorefs(pose, course.brightness, course.res, p.mntPosPrf);' });
 setParameterScope([bdy '/Photorefs'], {'course', 'p'});
 
 % 左右の車輪の角速度 [rad/s] と回転数 [rpm]

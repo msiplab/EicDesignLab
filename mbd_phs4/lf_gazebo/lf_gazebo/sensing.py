@@ -3,8 +3,11 @@
 カメラ画像からフォトリフレクタの値を求める計算（ROS に依存しない部分）
 
   床を真下に見るカメラの画像のうち，4つのフォトリフレクタの位置に
-  当たる画素の周辺 3x3 画素の白の割合を，フォトリフレクタの値とする
-  （白で1，黒で0．mbd_phs2/phs3 のフォトリフレクタの模擬と同じ）．
+  当たる画素の周辺 3x3 画素の明るさの平均を，フォトリフレクタの値とする
+  （白で1，黒で0，グレーはその間の値．mbd_phs2/phs3 のフォトリフレクタの模擬と同じ）．
+  明るさは，カメラ画像の輝度を白の床の輝度 white_level と黒のラインの輝度
+  black_level で 0〜1 に換算し（照明のため，白の床は 255 にならない），
+  描画のガンマ補正を戻すために gamma 乗した値（コース画像の輝度/255 に相当）．
 
   車体の座標系（base_link）：x 軸が前，y 軸が左
   画像：上が車体の前，左が車体の左
@@ -18,6 +21,12 @@ import numpy as np
 
 # フォトリフレクタの位置（base_link 座標系，左から順） [m]（mbd_phs3 と同じ）
 LF_MOUNT_POS_PRF = ((0.120, 0.060), (0.100, 0.020), (0.100, -0.020), (0.120, -0.060))
+
+# カメラ画像での白の床と黒のラインの輝度（lf_course.sdf の照明で計測）
+WHITE_LEVEL = 233.0
+BLACK_LEVEL = 0.0
+# 描画のガンマ（コース画像の明るさ 0.63 のグレーが，カメラ画像では 233 x 0.81 = 188 に写る）
+GAMMA = 2.2
 
 # カメラ（model.sdf と同じ値）
 CAMERA_X = 0.11        # カメラの x 座標 [m]
@@ -40,14 +49,15 @@ def sensor_pixels(width, height, mntpos=LF_MOUNT_POS_PRF,
     return pixels
 
 
-def photoref_values(gray, pixels, threshold=128):
-    """ 濃淡画像 gray[行, 列] から，各画素の周辺 3x3 の白の割合を求める """
+def photoref_values(gray, pixels, white_level=WHITE_LEVEL, black_level=BLACK_LEVEL, gamma=GAMMA):
+    """ 濃淡画像 gray[行, 列] から，各画素の周辺 3x3 の明るさの平均（白で1，黒で0）を求める """
     h, w = gray.shape
+    level = np.clip((gray - black_level)/(white_level - black_level), 0.0, 1.0)**gamma
     values = []
     for (col, row) in pixels:
         r0, r1 = max(row - 1, 0), min(row + 2, h)
         c0, c1 = max(col - 1, 0), min(col + 2, w)
-        values.append(float((gray[r0:r1, c0:c1] >= threshold).mean()))
+        values.append(float(level[r0:r1, c0:c1].mean()))
     return values
 
 

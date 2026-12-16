@@ -10,11 +10,12 @@ function course = lfLoadCourse(filename, resMm, sizePx)
 %     sizePx   : 縮小後の大きさ [幅 高さ] pixel（省略時は，1.25 mm/pixel のコース画像を
 %                解像度 resMm に縮小した大きさ．course2026.png なら [960 480]）
 %   出力
-%     course.white : 白黒の配列（true が白）[行, 列]，1行目が画像の上端
-%     course.res   : 解像度 m/pixel
+%     course.brightness : 明るさの配列（白で1，黒で0，グレーはその間の値）[行, 列]，
+%                         1行目が画像の上端
+%     course.res        : 解像度 m/pixel
 %
 %   mbd_phs3（lf_sim/model.py の LFCourse）と同じく，最近傍補間で縮小し，
-%   輝度が 0 より大きい画素を白とします．
+%   輝度（0〜255）を 255 で割った値を明るさとします．
 %
 %   「電子情報通信設計製図」新潟大学工学部工学科電子情報通信プログラム
 %
@@ -46,6 +47,6 @@ end
 cols = min(floor(((0:sizePx(1)-1) + 0.5)*w0/sizePx(1)) + 1, w0);
 rows = min(floor(((0:sizePx(2)-1) + 0.5)*h0/sizePx(2)) + 1, h0);
 
-course.white = gray(rows, cols) > 0;
+course.brightness = gray(rows, cols)/255;
 course.res = resMm*1e-3;
 end

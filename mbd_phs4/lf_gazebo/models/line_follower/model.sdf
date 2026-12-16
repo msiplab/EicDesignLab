@@ -34,19 +34,23 @@
         <pose>0.03 0 0.012 0 0 0</pose>
         <geometry><box><size>0.13 0.07 0.02</size></box></geometry>
       </collision>
-      <!-- フォトリフレクタの位置の目印（表示のみ） -->
+      <!-- フォトリフレクタの位置の目印（表示のみ．visibility_flags でカメラには写らないようにする） -->
       <visual name="pr1"><pose>0.120 0.060 -0.026 0 0 0</pose>
         <geometry><sphere><radius>0.003</radius></sphere></geometry>
-        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material></visual>
+        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material>
+        <visibility_flags>2</visibility_flags></visual>
       <visual name="pr2"><pose>0.100 0.020 -0.026 0 0 0</pose>
         <geometry><sphere><radius>0.003</radius></sphere></geometry>
-        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material></visual>
+        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material>
+        <visibility_flags>2</visibility_flags></visual>
       <visual name="pr3"><pose>0.100 -0.020 -0.026 0 0 0</pose>
         <geometry><sphere><radius>0.003</radius></sphere></geometry>
-        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material></visual>
+        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material>
+        <visibility_flags>2</visibility_flags></visual>
       <visual name="pr4"><pose>0.120 -0.060 -0.026 0 0 0</pose>
         <geometry><sphere><radius>0.003</radius></sphere></geometry>
-        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material></visual>
+        <material><ambient>0.8 0 0 1</ambient><diffuse>0.8 0 0 1</diffuse></material>
+        <visibility_flags>2</visibility_flags></visual>
     </link>
 
     <!-- 左の車輪 -->
@@ -147,6 +151,8 @@
             <format>R8G8B8</format>
           </image>
           <clip><near>0.01</near><far>1.0</far></clip>
+          <!-- visibility_flags が 2 のビジュアル（フォトリフレクタの目印）は写さない -->
+          <visibility_mask>4294967293</visibility_mask>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>

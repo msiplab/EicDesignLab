@@ -42,6 +42,7 @@ All rights reserved 2019-2025 (c) Shogo MURAMATSU
 from mils_line_follower_body import LFPhysicalModel
 from transitions import Machine
 import pygame
+import numpy as np
 import sys
 import os
 import math
@@ -96,6 +97,8 @@ class LFCourse:
 
         コース画像を解像度 res に縮小して保持する
         （1.25 mm/pixel の 1280 x 720 pixel の画像なら 640 x 360 pixel）。
+        フォトリフレクタの模擬のために，各画素の明るさ（白で1，黒で0，
+        グレーはその間の値）の配列 brightness[x, y] も保持する。
 
     """
     def __init__(self,filename,res=2.5,imgres=1.25):
@@ -106,6 +109,9 @@ class LFCourse:
         self._width  = round(width*imgres/res)
         self._height = round(height*imgres/res)
         self._image = pygame.transform.scale(image,(self._width,self._height))
+        # 明るさ = 輝度（ITU-R 601-2）/ 255
+        rgb = pygame.surfarray.array3d(self._image).astype(float) # [x, y, RGB]
+        self._brightness = np.floor((299*rgb[:,:,0]+587*rgb[:,:,1]+114*rgb[:,:,2])/1000)/255
 
     @property
     def width(self):
@@ -130,6 +136,10 @@ class LFCourse:
     @property
     def image(self):
         return self._image
+
+    @property
+    def brightness(self):
+        return self._brightness
 
 class LFModelInTheLoopSimulation(object):
     """ ライントレースMILSクラス 
